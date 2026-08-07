@@ -1,0 +1,62 @@
+<div class="container">
+  <h2>Atención al Cliente - Manicure</h2>
+
+  <!-- Formulario de Creación/Edición -->
+  <form [formGroup]="clienteForm" (ngSubmit)="guardarCliente()">
+    <div>
+      <label>Nombre:</label>
+      <input formControlName="nombre" type="text" placeholder="Ej. María Pérez">
+    </div>
+    
+    <div>
+      <label>Teléfono:</label>
+      <input formControlName="telefono" type="text" placeholder="Ej. 0414-1234567">
+    </div>
+    
+    <div>
+      <label>Servicio:</label>
+      <select formControlName="servicio">
+  <option value="" disabled selected>Seleccione un servicio...</option>
+  
+  <!-- Aquí Angular repetirá una opción por cada servicio en la base de datos -->
+  <option *ngFor="let servicio of listaServicios" [value]="servicio.nombre">
+    {{ servicio.nombre }}
+  </option>
+</select>
+    </div>
+
+    <button type="submit" [disabled]="clienteForm.invalid">
+      {{ editando ? 'Actualizar Registro' : 'Registrar Cliente' }}
+    </button>
+    <button type="button" (click)="resetForm()" *ngIf="editando">Cancelar</button>
+  </form>
+
+  <hr>
+
+  <!-- Tabla de Consulta (Read / Delete) -->
+  <h3>Lista de Atención</h3>
+  <table border="1" style="width: 100%; text-align: left;">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Servicio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cliente of clientes">
+        <td>{{ cliente.nombre }}</td>
+        <td>{{ cliente.telefono }}</td>
+        <td>{{ cliente.servicio }}</td>
+        <td>
+          <button (click)="editarCliente(cliente)">Editar</button>
+          <button (click)="eliminarCliente(cliente.id!)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="clientes.length === 0">
+        <td colspan="4" style="text-align: center;">No hay clientes registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
